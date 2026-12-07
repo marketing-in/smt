@@ -4,7 +4,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* Bordon SMT & Test Facility: two SMT lines (Europlacer, Assembleon) built from the auction summary and photos.
+/* Bordon SMT & Test Facility: two SMT lines (Europlacer, Assembleon) built from the equipment summary and site photos.
    Layout: full-bleed WebGL production hall; control card top-left, machine sheet right, process-tour strip along the bottom */
 :root{
   --bg:#cfd4d8; --panel:rgba(255,255,255,.94); --ink:#1b2430; --muted:#5b6674; --rule:#d2d8df;
@@ -95,7 +95,7 @@ dt{color:var(--muted);font-size:12px} dd{margin:0;font-family:var(--f-mono);font
       <div><div class="lbl">Labels</div><div class="seg" id="labelseg"><button data-v="all">All</button><button data-v="miss" class="on">Not available</button><button data-v="none">Off</button></div></div>
       <div><div class="lbl">Production</div><div class="seg" id="flowseg"><button data-v="on" class="on">Running</button><button data-v="off">Paused</button></div></div>
     </div>
-    <div class="hint">Drag to orbit · scroll or pinch to zoom · right-drag to pan · tap any machine for its details. Red outlined bays are stations not in the sale. The machine photos on each unit are the auctioneer's listing photos. Boards flow left to right and pause at each machine for its process cycle.</div>
+    <div class="hint">Drag to orbit · scroll or pinch to zoom · right-drag to pan · tap any machine for its details. Red outlined bays are stations not in the sale. The photo on each unit is a site photo of that machine. Boards flow left to right and pause at each machine for its process cycle.</div>
   </div>
 </section>
 
@@ -123,21 +123,21 @@ const STATIONS=[
 const SHORT=["Load","Print","SPI","Place 1","Place 2","Tray","Reflow","AOI","Unload"];
 const LINE_NAMES=["Europlacer line","Assembleon line"];
 const LINES=[
-[["Conveyor","Loader / infeed conveyor","","","","","Listed by the auctioneer as 'associated conveyor systems'; loader model to be confirmed."],
+[["Conveyor","Loader / infeed conveyor","","","","","Listed as 'associated conveyor systems'; loader model to be confirmed."],
  ["Photo 01","Speedprint SP710 AVI screen printer","","","","","Printer with built-in automatic visual inspection (AVI) of the print."],
  null,
  ["Photo 02","Europlacer iineo placement machine (1 of 2)","2016","","","","The line comes with 600+ feeders and intelligent carts: 6 × E112607, 9 × E114577 and 5 × E113469."],
  ["Photo 02","Europlacer iineo placement machine (2 of 2)","2016","","","","Second iineo of the pair (2016)."],
  0,
  ["Photo 03","BTU Pyramax 98A reflow oven","","","","",""],
- ["Photo 04","Orbotech VANTAGE S22 AOI","","","","","Listed under inspection. The auction photo shows it standing at the Europlacer line, so it is placed here."],
+ ["Photo 04","Orbotech VANTAGE S22 AOI","","","","","Listed under inspection. The site photo shows it standing at the Europlacer line, so it is placed here."],
  ["Conveyor","Unloader / outfeed conveyor","","","","","Part of the associated conveyor systems."]],
-[["Conveyor","Loader / infeed conveyor","","","","","Listed by the auctioneer as 'associated conveyor systems'."],
+[["Conveyor","Loader / infeed conveyor","","","","","Listed as 'associated conveyor systems'."],
  ["Photo 05","Panasonic NM-EJP6A (SPG) screen printer","","","","",""],
  null,
  ["Photo 06","Assembleon MG1 placement machine","","","","",""],
- ["Photo 06","Assembleon Opal-X II placement machine","","","","","Seen beside the MG-1 in the auction photo."],
- ["Tray","Assembleon PA2699/24 waffle tray feeder","","","","","Feeds trayed ICs. No photo of it in the listing yet."],
+ ["Photo 06","Assembleon Opal-X II placement machine","","","","","Seen beside the MG-1 in the site photo."],
+ ["Tray","Assembleon PA2699/24 waffle tray feeder","","","","","Feeds trayed ICs. No photo of it yet."],
  ["Photo 03","BTU Pyramax 98A reflow oven","","","","","Second Pyramax 98A in the sale; the photo shows the same model."],
  ["Photo 07","Koh Young Zenith Alpha 3D AOI","2023","","","","Listed under inspection; placed at the end of the Assembleon line. Newest machine in the sale."],
  ["Conveyor","Unloader / outfeed conveyor","","","","",""]]];
@@ -703,7 +703,7 @@ const _init=init;init=function(){const ld=document.getElementById('loading');let
 </body></html>
 <script>(function(){function tryGo(){const hm=location.hash.match(/^#L(\d+)$/);if(!hm)return;if(typeof go!=='function'||typeof lineMeta==='undefined'||!lineMeta.length||document.getElementById('loading'))return setTimeout(tryGo,300);try{if(typeof tour!=='undefined'&&tour.active&&typeof stopTour==='function')stopTour()}catch(e){}go('L'+hm[1])}setTimeout(tryGo,600);addEventListener('hashchange',tryGo)})();</script>
 <style>.iph{margin:0;display:flex;flex-direction:column;gap:6px}.iph>img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:8px;background:var(--chip);display:block}.iph .th{display:flex;gap:6px}.iph .th button{border:0;padding:0;background:none;border-radius:5px;overflow:hidden;flex:1;max-width:33%;cursor:pointer}.iph .th img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}.iph figcaption{font-size:10.5px;color:var(--muted)}#info{max-height:calc(100% - 28px)}</style>
-<script>(function(){const PH={"01": ["img/p01.jpg"], "02": ["img/p02.jpg", "img/p01.jpg", "img/p08.jpg"], "03": ["img/p03.jpg"], "04": ["img/p04.jpg"], "05": ["img/p05.jpg"], "06": ["img/p06.jpg"], "07": ["img/p07.jpg"], "08": ["img/p08.jpg"], "09": ["img/p09.jpg"], "10": ["img/p10.jpg"], "11": ["img/p11.jpg"], "12": ["img/p12.jpg"], "13": ["img/p13.jpg"], "14": ["img/p14.jpg"], "15": ["img/p15.jpg"], "16": ["img/p16.jpg"], "17": ["img/p17.jpg"], "18": ["img/p18.jpg"], "19": ["img/p19.jpg"], "20": ["img/p20.jpg"], "21": ["img/p21.jpg"], "22": ["img/p22.jpg"], "23": ["img/p23.jpg"], "24": ["img/p24.jpg"], "25": ["img/p25.jpg"]};window.PHMAP=PH;const dl=document.getElementById('i-dl');if(!dl)return;const fig=document.createElement('figure');fig.className='iph';fig.hidden=true;fig.innerHTML='<img alt=""><div class="th"></div><figcaption>Original photo from the seller\'s listing</figcaption>';dl.parentNode.insertBefore(fig,dl);
+<script>(function(){const PH={"01": ["img/p01.jpg"], "02": ["img/p02.jpg", "img/p01.jpg", "img/p08.jpg"], "03": ["img/p03.jpg"], "04": ["img/p04.jpg"], "05": ["img/p05.jpg"], "06": ["img/p06.jpg"], "07": ["img/p07.jpg"], "08": ["img/p08.jpg"], "09": ["img/p09.jpg"], "10": ["img/p10.jpg"], "11": ["img/p11.jpg"], "12": ["img/p12.jpg"], "13": ["img/p13.jpg"], "14": ["img/p14.jpg"], "15": ["img/p15.jpg"], "16": ["img/p16.jpg"], "17": ["img/p17.jpg"], "18": ["img/p18.jpg"], "19": ["img/p19.jpg"], "20": ["img/p20.jpg"], "21": ["img/p21.jpg"], "22": ["img/p22.jpg"], "23": ["img/p23.jpg"], "24": ["img/p24.jpg"], "25": ["img/p25.jpg"]};window.PHMAP=PH;const dl=document.getElementById('i-dl');if(!dl)return;const fig=document.createElement('figure');fig.className='iph';fig.hidden=true;fig.innerHTML='<img alt=""><div class="th"></div><figcaption>Site photo of the unit</figcaption>';dl.parentNode.insertBefore(fig,dl);
 function upd(){const dts=[...dl.querySelectorAll('dt')];const dt=dts.find(d=>/^(Catalogue ref\.|Lot|Ref\.)$/.test(d.textContent.trim()));let urls=null;if(dt){const v=(dt.nextElementSibling||{}).textContent||'';for(const t of v.split(/[\s+,·]+/)){if(PH[t]){urls=PH[t];break}}}
  if(!urls){fig.hidden=true;return}fig.hidden=false;const im=fig.querySelector('img');im.src=urls[0];fig.querySelector('.th').innerHTML=urls.map((u,i)=>'<button aria-label="Photo '+(i+1)+'"><img src="'+u+'" alt=""></button>').join('');fig.querySelectorAll('.th button').forEach((b,i)=>b.onclick=()=>{im.src=urls[i]})}
 new MutationObserver(upd).observe(dl,{childList:true,subtree:true,characterData:true})})();</script>

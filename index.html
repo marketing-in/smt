@@ -16,7 +16,9 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--f-ui);overflow-x:clip}
 button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-a{color:var(--accent)}
+a{color:var(--accent);text-underline-offset:3px}
+::selection{background:var(--safety);color:#17202b}
+html{scrollbar-color:var(--line) var(--bg);accent-color:var(--accent)}
 h1{font:700 clamp(28px,4.2vw,44px)/1.05 var(--f-disp);margin:6px 0 0;text-wrap:balance}
 h2{font:700 22px/1.15 var(--f-disp);margin:0;text-wrap:balance}
 .lede{color:var(--muted);max-width:72ch;margin:8px 0 0}
@@ -30,10 +32,10 @@ h2{font:700 22px/1.15 var(--f-disp);margin:0;text-wrap:balance}
 <style>
 .nav{position:sticky;top:0;z-index:20;background:var(--nav);color:#fff;border-bottom:3px solid var(--safety)}
 .navin{max-width:1360px;margin:0 auto;padding:0 16px;display:flex;align-items:center;gap:18px;min-height:58px}
-.brand{font:700 16px var(--f-disp);display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;white-space:nowrap}
+.brand{flex:none;font:700 16px var(--f-disp);display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;white-space:nowrap}
 .brand i{width:12px;height:12px;background:var(--safety);transform:rotate(45deg)}
 .tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
-.tabs a{color:#fff;opacity:.75;text-decoration:none;font:600 13.5px var(--f-ui);padding:17px 11px 14px;white-space:nowrap;border-bottom:3px solid transparent;margin-bottom:-3px}
+.tabs a{flex:none;color:#fff;opacity:.75;text-decoration:none;font:600 13.5px var(--f-ui);padding:17px 11px 14px;white-space:nowrap;border-bottom:3px solid transparent;margin-bottom:-3px}
 .tabs a:hover{opacity:1}.tabs a[aria-current=page]{opacity:1;border-bottom-color:var(--safety)}
 .wrap{max-width:1360px;margin:0 auto;padding:26px 16px 60px;display:flex;flex-direction:column;gap:22px}
 .view[hidden]{display:none}.view{display:flex;flex-direction:column;gap:18px}
@@ -49,43 +51,89 @@ h2{font:700 22px/1.15 var(--f-disp);margin:0;text-wrap:balance}
 <main class="wrap">
 
 <style>
-.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center}
-.eb{font:600 11px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:16px}
-.kpi{background:var(--chip);border-radius:8px;padding:10px 12px}
-.kpi b{display:block;font:600 22px/1.1 var(--f-mono)}.kpi span{font-size:11.5px;color:var(--muted)}
-.kpi.miss b{color:var(--miss)}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
-.facts .card{padding:16px 18px}.facts h3{margin:0 0 8px;font:700 15px var(--f-ui)}
-.facts ul{margin:0;padding-left:18px;font-size:14px}.facts li{margin:3px 0}
-.btn{display:inline-flex;align-items:center;gap:8px;border:0;background:var(--accent);color:var(--accent-ink);font:700 14px var(--f-ui);border-radius:8px;padding:10px 15px;text-decoration:none}
-.btn2{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--rule);background:var(--surface);color:var(--ink);font:600 14px var(--f-ui);border-radius:8px;padding:9px 14px;text-decoration:none}
+/* overview: hero text + spec sheet, photo plate, SMT hall pair, departments, facts */
+.hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:center;padding-top:8px}
+.hero .lede{font-size:16px;max-width:64ch;margin-top:12px}
+.cta{margin-top:24px}
+.spec{margin:0;padding:4px 16px;background:var(--surface);border:1px solid var(--rule);border-radius:12px;display:grid}
+.spec div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:8px 0;border-bottom:1px solid var(--rule)}
+.spec div:last-child{border-bottom:0}
+.spec dt{font-size:13.5px;color:var(--muted)}
+.spec dd{margin:0;font:600 17px/1.2 var(--f-mono);font-variant-numeric:tabular-nums}
+.spec .miss dd{color:var(--miss)}
+.plate{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:6px;aspect-ratio:8/3;border-radius:12px;overflow:hidden}
+.pf{position:relative;display:block;padding:0;border:0;background:var(--chip);overflow:hidden}
+.pf:first-child{grid-row:1/3}
+.pf img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.pf:hover img{transform:scale(1.03)}
+.pf:focus-visible{outline-offset:-4px;outline-color:var(--safety)}
+.pf .cap{position:absolute;left:8px;right:8px;bottom:8px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;pointer-events:none;text-align:left}
+.pf .cap b,.pf .cap span{background:rgba(16,28,46,.86);color:#fff;border-radius:5px;max-width:100%}
+.pf .cap b{font:600 12.5px/1.3 var(--f-ui);padding:4px 8px}
+.pf .cap span{font:500 11px/1.2 var(--f-mono);color:#cdd6e1;padding:3px 8px}
+.pf:first-child .cap{left:16px;bottom:16px}.pf:first-child .cap b{font-size:15px;padding:6px 10px}
+.sh{margin-top:24px}
+.hallpair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.fig{margin:0;display:flex;flex-direction:column;overflow:hidden}
+.fig .media{display:block;aspect-ratio:8/5;background:var(--floor);border-bottom:1px solid var(--rule)}
+.fig .media svg,.fig .media img{display:block;width:100%;height:100%;object-fit:cover}
+.fig .ft{flex:1;padding:12px 16px 16px;display:flex;flex-direction:column;gap:8px}
+.fig .hint{font-size:13px;color:var(--muted)}
+.fig3d{text-decoration:none;color:inherit}
+.fig3d:hover{border-color:var(--accent)}
+.fig3d .ft{flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 16px}
+.fig3d .ft b{display:block;font:700 18px/1.2 var(--f-disp)}
+.fig3d .ft .hint{display:block;margin-top:4px;max-width:46ch}
+.areas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.area{padding:12px 12px 16px;display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit}
+.area:hover{border-color:var(--accent)}
+.area h3{margin:4px 4px 0;font:700 17px/1.2 var(--f-disp)}
+.area p{margin:0 4px;font-size:13.5px;color:var(--muted)}
+.area .row{margin:auto 4px 0;padding-top:4px;gap:6px}
+.amos{display:grid;gap:3px;aspect-ratio:2/1;border-radius:8px;overflow:hidden;background:var(--chip)}
+.amos.n3{grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr}.amos.n3 img:first-child{grid-row:1/3}
+.amos.n2{grid-template-columns:1fr 1fr}
+.amos img{display:block;width:100%;height:100%;object-fit:cover}
+.amos img.ref{object-fit:contain;background:#fff;padding:8px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:24px}
+.facts .card{padding:16px 20px}.facts h3{margin:0 0 8px;font:700 15px var(--f-ui)}
+.facts ul{margin:0;padding-left:18px;font-size:14px}.facts li{margin:4px 0}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;background:var(--accent);color:var(--accent-ink);font:700 14px var(--f-ui);border-radius:8px;padding:10px 16px;text-decoration:none;white-space:nowrap}
+.btn2{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--rule);background:var(--surface);color:var(--ink);font:600 14px var(--f-ui);border-radius:8px;padding:9px 14px;text-decoration:none;white-space:nowrap}
+.btn2:hover{border-color:var(--accent)}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.areas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}
-.area{padding:14px 16px;display:flex;flex-direction:column;gap:8px}
-.area p{margin:0;font-size:13.5px;color:var(--muted)}
-.area .ic{display:flex;gap:6px}.area .ic svg{width:46px;height:36px;background:var(--chip);border-radius:6px}
 .note{font-size:13px;background:var(--chip);border-radius:8px;padding:10px 12px}
-@media(max-width:900px){.hero{grid-template-columns:1fr}}
+@media(max-width:900px){.hero{grid-template-columns:1fr;gap:24px}.hallpair{grid-template-columns:1fr}}
+@media(max-width:700px){.plate{grid-template-columns:1fr 1fr;grid-template-rows:none;aspect-ratio:auto}.pf{aspect-ratio:4/3}.pf:first-child{grid-column:1/3;grid-row:auto}.pf .cap span{display:none}.pf:first-child .cap{left:8px;bottom:8px}.pf:first-child .cap b{font-size:13px;padding:4px 8px}}
 </style>
 <section class="view" id="v-overview">
   <div class="hero">
     <div>
-      <div class="eb">Maynards Europe auction · Bordon, United Kingdom</div>
       <h1>Complete SMT and test facility, mapped line by line</h1>
-      <p class="lede">High-mix, low-volume electronics plant with two SMT lines (Europlacer and Assembleon), 3D AOI and X-ray counting, through-hole wave soldering, rework, component stores and a test lab. Low hours and low placement counts, according to the seller.</p>
-      <div class="kpis" id="kpis"></div>
-      <div class="row" style="margin-top:16px">
+      <p class="lede">High-mix, low-volume electronics plant in Bordon, United Kingdom, with two SMT lines (Europlacer and Assembleon), 3D AOI and X-ray counting, through-hole wave soldering, rework, component stores and a test lab. The machines are reported to have low hours and low placement counts.</p>
+      <div class="row cta">
         <a class="btn" href="#lines">Follow the SMT lines</a>
-        <a class="btn2" href="https://www.maynardseurope.com/auction/#!/auctions/a8ce337e-7dc2-420b-9fe8-9fee05188651?ic=180">Auction page →</a>
+        <a class="btn2" href="#hall3d">Walk the 3D hall</a>
       </div>
     </div>
-    <div class="mos"><img src="img/p02.jpg" alt="Europlacer iineo placement machine"><img src="img/p01.jpg" alt="Speedprint SP710 printer"><img src="img/p03.jpg" alt="BTU Pyramax reflow oven"><img src="img/p07.jpg" alt="Koh Young Zenith Alpha AOI"><img src="img/p18.jpg" alt="Blundell CMS wave solder"></div>
+    <dl class="spec" id="kpis" aria-label="Plant at a glance"></dl>
   </div>
-  <div class="card" style="padding:10px;background:var(--floor)"><svg id="heroplan" viewBox="0 0 640 400" role="img" aria-label="Floor plan of the SMT hall with both lines"></svg></div>
-  <div class="note"><b>Bidding window:</b> opens Tue 1 Dec 2026, closes Thu 21 Jan 2027 at 3:30 PM IST (10:00 GMT). The auctioneer says complete lot details are still to be added; this map is built from their published equipment summary, so quantities shown as "multiple" or "600+" are as listed.</div>
-  <a class="card" href="#hall3d" style="display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);overflow:hidden;text-decoration:none;color:inherit"><img src="img/smt3d-preview.jpg" alt="3D view of the SMT hall" style="width:100%;height:100%;object-fit:cover;display:block;min-height:220px"><span style="padding:20px 22px;display:flex;flex-direction:column;gap:8px;justify-content:center"><span class="eb">Live 3D</span><b style="font:700 22px var(--f-disp)">Walk the SMT hall in 3D</b><span class="lede" style="margin:0">Both lines modelled station by station, with the auction photo on every machine and a process tour for each line.</span><span class="btn" style="align-self:flex-start;margin-top:6px">Open 3D hall →</span></span></a>
-  <div><h2>Halls and departments</h2><p class="lede">Every item from the published summary, placed in the area where it would work.</p></div>
+  <div class="plate" id="plate"></div>
+  <div class="sh"><h2>The SMT hall</h2><p class="lede">Two lines side by side, both flowing left to right. Tap a station on the plan for its machine sheet, or walk the hall in 3D.</p></div>
+  <div class="hallpair">
+    <figure class="card fig">
+      <div class="media"><svg id="heroplan" viewBox="0 0 640 400" role="img" aria-label="Floor plan of the SMT hall with both lines"></svg></div>
+      <figcaption class="ft">
+        <div class="legend"><span><i style="background:var(--ok-bg);border:1.5px solid var(--ok)"></i>Listed machine</span><span><i style="background:var(--sug-bg);border:1.5px solid var(--sug)"></i>Assigned to this line by us</span><span><i style="background:repeating-linear-gradient(135deg,var(--miss) 0 2px,var(--miss-bg) 2px 5px)"></i>Not in the sale</span></div>
+        <span class="hint">The full site plan, with every department, is under <a href="#layout">Plant layout</a>.</span>
+      </figcaption>
+    </figure>
+    <a class="card fig fig3d" href="#hall3d">
+      <span class="media"><img src="img/smt3d-preview.jpg" alt="3D view of the SMT hall with both lines"></span>
+      <span class="ft"><span><b>Walk the SMT hall in 3D</b><span class="hint">Both lines modelled station by station, with a site photo on every machine and a process tour for each line.</span></span><span class="btn">Open 3D hall</span></span>
+    </a>
+  </div>
+  <div class="sh"><h2>Halls and departments</h2><p class="lede">Every item in the equipment summary, placed in the area where it would work. Pick an area to follow its stations.</p></div>
   <div class="areas" id="areas"></div>
   <div class="facts">
     <div class="card"><h3>Facility capabilities</h3><ul>
@@ -112,9 +160,9 @@ h2{font:700 22px/1.15 var(--f-disp);margin:0;text-wrap:balance}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-2px}
 </style>
 <section class="view" id="v-layout" hidden>
-  <div><h2>Plant layout</h2><p class="lede">Site plan drawn from the equipment summary: the SMT hall with both lines in flow order, the inspection bay beside it, then through-hole and rework, stores, test lab and facility. Tap any station for its machine sheet. The hall arrangement is our engineering layout, not the seller's drawing.</p></div>
+  <div><h2>Plant layout</h2><p class="lede">Site plan drawn from the equipment summary: the SMT hall with both lines in flow order, the inspection bay beside it, then through-hole and rework, stores, test lab and facility. Tap any station for its machine sheet. The hall arrangement is our engineering layout, not a survey of the building.</p></div>
   <div class="legend"><span><i style="background:var(--ok-bg);border:1.5px solid var(--ok)"></i>Listed machine</span><span><i style="background:var(--sug-bg);border:1.5px solid var(--sug)"></i>Listed, assigned to this line by us</span><span><i style="background:var(--shr-bg);border:1.5px solid var(--shr)"></i>Shared / support</span><span><i style="background:repeating-linear-gradient(135deg,var(--miss) 0 2px,var(--miss-bg) 2px 5px)"></i>Not in the sale</span></div>
-  <div class="card" style="overflow:hidden"><img src="img/smt3d-top.jpg" alt="Top view of the 3D SMT hall with both lines" style="display:block;width:100%;height:auto"><div class="row" style="padding:10px 14px;justify-content:space-between"><span class="count">SMT hall from above, rendered from the 3D model</span><a class="btn2" href="smt3d.html">Open in 3D →</a></div></div>
+  <div class="card" style="overflow:hidden"><img src="img/smt3d-top.jpg" alt="Top view of the 3D SMT hall with both lines" style="display:block;width:100%;height:auto"><div class="row" style="padding:10px 14px;justify-content:space-between"><span class="count">SMT hall from above, rendered from the 3D model</span><a class="btn2" href="smt3d.html">Open in 3D</a></div></div>
   <div class="planwrap"><svg class="plan" id="siteplan" viewBox="0 0 1200 760" role="img" aria-label="Site plan"></svg></div>
 </section>
 
@@ -153,7 +201,7 @@ h2{font:700 22px/1.15 var(--f-disp);margin:0;text-wrap:balance}
 .load{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font:600 13px var(--f-mono)}
 </style>
 <section class="view" id="v-hall3d" hidden>
-  <div><h2>3D SMT hall</h2><p class="lede">The SMT hall as a live 3D floor, built the same way as the other plants: every machine modelled at its station with the auctioneer's photo on its front, boards flowing through the line, operators at the placement machines, and red bays where a station is not in the sale. Drag to orbit, scroll to zoom, tap a machine for its details, or pick a line and run its process tour.</p></div>
+  <div><h2>3D SMT hall</h2><p class="lede">The SMT hall as a live 3D floor, built the same way as the other plants: every machine modelled at its station with its site photo on the front, boards flowing through the line, operators at the placement machines, and red bays where a station is not in the sale. Drag to orbit, scroll to zoom, tap a machine for its details, or pick a line and run its process tour.</p></div>
   <div class="row"><a class="btn" href="smt3d.html">Open the 3D hall full screen</a><a class="btn2" href="smt3d.html#L1">Europlacer line in 3D</a><a class="btn2" href="smt3d.html#L2">Assembleon line in 3D</a></div>
   <div class="stage3d"><iframe id="f3d" title="3D SMT hall" data-src="smt3d.html" style="width:100%;height:100%;border:0;display:block"></iframe></div>
   <p class="count" style="margin:0">Machine sizes are typical footprints for each machine type, not measured. Line order and the AOI positions are our engineering layout.</p>
@@ -174,7 +222,7 @@ h2{font:700 22px/1.15 var(--f-disp);margin:0;text-wrap:balance}
 .mc .f{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto;padding-top:4px}
 </style>
 <section class="view" id="v-machines" hidden>
-  <div><h2>Machines</h2><p class="lede">Every item in the summary as a card. Photos are the auctioneer's listing photos. Items the auctioneer hasn't photographed yet show a sketch of the machine type.</p></div>
+  <div><h2>Machines</h2><p class="lede">Every item in the summary as a card. Photos are of the actual units on site. Items without a site photo show a reference image of the same model, or a sketch of the machine type.</p></div>
   <div class="filters"><input id="mq" type="search" placeholder="Search machine, maker or area" aria-label="Search machines"><select id="marea" aria-label="Area"></select><span class="count" id="mcnt"></span></div>
   <div class="grid" id="mgrid"></div>
 </section>
@@ -195,7 +243,7 @@ tr.na td{background:var(--miss-bg)}tr.clk{cursor:pointer}tr.clk:hover td{backgro
   <div class="tbl"><table><thead><tr><th>#</th><th>Area</th><th>Line / group</th><th>Station</th><th>Machine</th><th>Qty</th><th>Year</th><th>Status</th><th>Note</th></tr></thead><tbody id="rbody"></tbody></table></div>
 </section>
 
-<p style="font-size:12.5px;color:var(--muted);border-top:1px solid var(--rule);padding-top:14px;max-width:100ch;margin:0">Equipment, capabilities, standards and dates come from the Maynards Europe listing "Complete Surface Mount Technology (SMT) and Test Facility For Sale", Bordon, UK, which says completed lots are still to be added. Line groupings, station order, the AOI-to-line assignment, the layout, the 3D footprints and the not-available list are an engineering assessment by IndustriVerse, not part of the listing. Confirm lots, condition and terms with the auctioneer.</p>
+<p style="font-size:12.5px;color:var(--muted);border-top:1px solid var(--rule);padding-top:16px;max-width:100ch;margin:24px 0 0">Equipment, capabilities and standards come from the published equipment summary for this facility. Full item details are still to be confirmed, so quantities shown as "multiple" or "600+" are as stated there. Line groupings, station order, the AOI-to-line assignment, the layout, the 3D footprints and the not-available list are an engineering assessment by IndustriVerse. Confirm items, condition and terms before buying.</p>
 </main>
 
 <style>
@@ -205,27 +253,22 @@ dialog::backdrop{background:rgba(10,18,30,.6)}
 .sheet .pic{background:var(--chip);display:grid;place-items:center;padding:16px}.sheet .pic svg{width:100%;max-width:340px}
 .sb{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;position:relative}
 .sb h3{font-size:20px;line-height:1.25;margin:0;padding-right:30px}
-.close{position:absolute;top:10px;right:10px;border:0;background:transparent;font-size:26px;line-height:1;color:var(--muted);width:44px;height:44px}
-dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:13px}dt{color:var(--muted);font-size:12px}dd{margin:0;font:500 12.5px var(--f-mono)}
+.close{position:absolute;top:10px;right:10px;border:0;background:transparent;color:var(--muted);width:44px;height:44px;display:grid;place-items:center;border-radius:8px}.close:hover{color:var(--ink);background:var(--chip)}
+.sb dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:13px}.sb dt{color:var(--muted);font-size:12px}.sb dd{margin:0;font:500 12.5px var(--f-mono)}
+.sb .dmeta{font:500 12px var(--f-mono);color:var(--muted);margin-top:-4px}
 @media(max-width:700px){.sheet{grid-template-columns:1fr}}
 </style>
 <style>
 img.ph{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--chip)}
 .np{position:absolute;left:8px;top:8px;font:600 10.5px var(--f-mono);background:var(--surface);color:var(--muted);padding:3px 6px;border-radius:4px}
-.amos{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;border-radius:8px;overflow:hidden;margin:-2px -4px 4px}
-.amos img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
 .sheet .pic{display:flex;flex-direction:column;gap:8px;align-items:stretch;place-items:initial}
 .sheet .pic .big{width:100%;aspect-ratio:4/3;object-fit:contain;background:#11161c;border-radius:8px}
 .sheet .pic .th{display:flex;gap:8px}.sheet .pic .th button{border:2px solid var(--rule);padding:0;border-radius:6px;background:none}.sheet .pic .th img{width:84px;height:63px;object-fit:cover;display:block;border-radius:4px}
 .sheet .pic .cap{font-size:11.5px;color:var(--muted)}
-.mos{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:5px;border-radius:12px;overflow:hidden;height:min(48vw,400px)}
-.mos img{width:100%;height:100%;object-fit:cover;display:block}.mos img:first-child{grid-row:1/3}
-@media(max-width:600px){.mos{grid-template-columns:1fr 1fr;height:auto}.mos img{aspect-ratio:4/3}.mos img:first-child{grid-column:1/3;grid-row:auto}}
 </style>
 <dialog id="dlg" aria-labelledby="dt"><div class="sheet"><div class="pic" id="dpic"></div><div class="sb">
-  <button class="close" id="dclose" aria-label="Close">×</button>
-  <div class="eb" id="deb"></div><h3 id="dt"></h3><div class="row" id="dpills"></div><dl id="ddl"></dl><div class="note" id="dnote" hidden></div>
-  <a class="btn2" href="https://www.maynardseurope.com/auction/#!/auctions/a8ce337e-7dc2-420b-9fe8-9fee05188651?ic=180" style="align-self:flex-start">See photos on the auction page →</a>
+  <button class="close" id="dclose" aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <h3 id="dt"></h3><div class="dmeta" id="deb"></div><div class="row" id="dpills"></div><dl id="ddl"></dl><div class="note" id="dnote" hidden></div>
 </div></div></dialog>
 
 <script>
@@ -240,13 +283,13 @@ const R=[
 ["smt","Line 1 · Europlacer",4,"Placement 1","Europlacer iineo placement machine","Europlacer","1","2016","ok","pnp","One of two iineo machines (2016)."],
 ["smt","Line 1 · Europlacer",5,"Placement 2","Europlacer iineo placement machine","Europlacer","1","2016","ok","pnp","Second iineo (2016). Line comes with 600+ feeders and intelligent carts: 6 × E112607, 9 × E114577, 5 × E113469."],
 ["smt","Line 1 · Europlacer",6,"Reflow soldering","BTU Pyramax 98A reflow oven","BTU","1","","ok","oven",""],
-["smt","Line 1 · Europlacer",7,"AOI","Orbotech VANTAGE S22 AOI","Orbotech","1","","suggest","aoi","The auction photo shows it standing at the Europlacer line, so we place it here. Listed under inspection."],
+["smt","Line 1 · Europlacer",7,"AOI","Orbotech VANTAGE S22 AOI","Orbotech","1","","suggest","aoi","The site photo shows it standing at the Europlacer line, so we place it here. Listed under inspection."],
 ["smt","Line 1 · Europlacer",8,"Board unloading","Unloader / outfeed conveyor","—","in lot","","bundled","conv","Part of the associated conveyor systems."],
 ["smt","Line 2 · Assembleon",1,"Board loading","Loader / infeed conveyor","—","in lot","","bundled","conv","Listed as 'associated conveyor systems'."],
-["smt","Line 2 · Assembleon",2,"Solder paste printing","Panasonic NM-EJP6A screen printer","Panasonic","1","","ok","printer","Panasonic SPG-series printer, as shown in the auction photo."],
+["smt","Line 2 · Assembleon",2,"Solder paste printing","Panasonic NM-EJP6A screen printer","Panasonic","1","","ok","printer","Panasonic SPG-series printer, as shown in the site photo."],
 ["smt","Line 2 · Assembleon",3,"Solder paste inspection (SPI)","","","","","na","spi","No SPI listed for this line."],
 ["smt","Line 2 · Assembleon",4,"Placement 1 (chip shooter)","Assembleon MG1 placement machine","Assembleon","1","","ok","pnp",""],
-["smt","Line 2 · Assembleon",5,"Placement 2 (fine pitch)","Assembleon Opal-X II placement machine","Assembleon","1","","ok","pnp","Seen beside the MG-1 in the auction photo."],
+["smt","Line 2 · Assembleon",5,"Placement 2 (fine pitch)","Assembleon Opal-X II placement machine","Assembleon","1","","ok","pnp","Seen beside the MG-1 in the site photo."],
 ["smt","Line 2 · Assembleon",6,"Tray feeding","Assembleon PA2699/24 waffle tray feeder (WTF)","Assembleon","1","","ok","tray","Feeds trayed ICs to the placement machines. Line comes with 200+ feeders and carts."],
 ["smt","Line 2 · Assembleon",7,"Reflow soldering","BTU Pyramax 98A reflow oven","BTU","1","","ok","oven","Second Pyramax 98A in the sale."],
 ["smt","Line 2 · Assembleon",8,"AOI","Koh Young Zenith Alpha 3D AOI","Koh Young","1","2023","suggest","aoi","Listed under inspection; we place it at the end of the Assembleon line. Newest machine in the sale (2023)."],
@@ -258,10 +301,10 @@ const R=[
 ["th","Through-hole line",2,"Wave soldering","Blundell CMS wave solder machine with fluxer","Blundell","1","","ok","wave","Fluxer included. The photo shows a lead-free CMS 400D."],
 ["th","Through-hole line",3,"Selective soldering","","","","","na","wave","No selective solder machine listed."],
 ["th","Through-hole line",4,"PCB cleaning","SENSOTRONIC AVD 500 SA ultrasonic PCB cleaner","Sensotronic","1","","ok","clean",""],
-["th","Through-hole line",5,"Visual inspection","Vision Engineering Lynx EVO stereo microscopes","Vision Engineering","multiple","","ok","micro","Listed as 'throughout' the plant. Lot 033 and lot 045 labels are visible on two of them."],
+["th","Through-hole line",5,"Visual inspection","Vision Engineering Lynx EVO stereo microscopes","Vision Engineering","multiple","","ok","micro","Listed as 'throughout' the plant."],
 ["th","Rework",1,"BGA / SMD rework","ERSA PL500A rework station","ERSA","1","","ok","rework",""],
 ["th","Rework",2,"Hand soldering","Soldering stations","—","multiple","","ok","iron","Make and quantity not stated."],
-["prep","SMT prep",1,"Paste preparation","500S solder paste mixer","—","1","","ok","mixer","Lot 063 label visible in the auction photo."],
+["prep","SMT prep",1,"Paste preparation","500S solder paste mixer","—","1","","ok","mixer",""],
 ["prep","Component stores",1,"Reel counting","Reel counter","—","1","","ok","counter",""],
 ["prep","Component stores",2,"Tape sealing","V-TEK tape sealers","V-TEK","multiple","","ok","sealer",""],
 ["prep","Component stores",3,"MSD storage","Humidity-controlled storage cabinets","—","multiple","","ok","cabinet","Listed as 'throughout'."],
@@ -269,7 +312,7 @@ const R=[
 ["prep","SMT prep",2,"Stencil cleaning","","","","","na","clean","No stencil cleaner listed."],
 ["test","Test lab",1,"RF / network analysis","Agilent E5062A network analyser","Agilent","1","","ok","analyser",""],
 ["test","Test lab",2,"Signal generation","Thandar TG501 5 MHz function generator","Thandar","1","","ok","analyser",""],
-["test","Test lab",3,"Bench measurement","Oscilloscopes, multimeters, voltage testers","various","multiple","","ok","scopeosc","'And more', per the listing."],
+["test","Test lab",3,"Bench measurement","Oscilloscopes, multimeters, voltage testers","various","multiple","","ok","scopeosc","'And more', per the equipment summary."],
 ["test","Test lab",4,"In-circuit / flying-probe test","","","","","na","analyser","No ICT or flying-probe tester listed."],
 ["fac","Facility",1,"Material handling","Mitsubishi FD25N diesel forklift truck","Mitsubishi","1","","shared","fork","2.5 t class diesel counterbalance truck."],
 ["fac","Facility",2,"Storage","Shelving, racking and storage","—","multiple","","shared","rack","Throughout the plant."],
@@ -281,9 +324,9 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const $=id=>document.getElementById(id);
 
 const PH={"Speedprint SP710 AVI screen printer":["p01"],"Europlacer iineo placement machine":["p02","p08","p01"],"BTU Pyramax 98A reflow oven":["p03"],"Orbotech VANTAGE S22 AOI":["p04"],"Assembleon Opal-X II placement machine":["p06"],"Panasonic NM-EJP6A screen printer":["p05"],"Assembleon MG1 placement machine":["p06","p05"],"Koh Young Zenith Alpha 3D AOI":["p07"],"500S solder paste mixer":["p09"],"Reel counter":["p10"],"Sciencescope AXC-800III X-ray component counter":["p11"],"Humidity-controlled storage cabinets":["p12"],"ERSA PL500A rework station":["p13"],"Vision Engineering Lynx EVO stereo microscopes":["p14","p23"],"Component drying ovens":["p15"],"Shelving, racking and storage":["p16","p24"],"Mitsubishi FD25N diesel forklift truck":["p17"],"Blundell CMS wave solder machine with fluxer":["p18"],"V-TEK tape sealers":["p19"],"Oscilloscopes, multimeters, voltage testers":["p21"],"Soldering stations":["p22"],"Office furniture and IT equipment":["p25"]};
-const REF={"ExtraEye optical inspection system":["ref-extraeye","DKSH (ExtraEye product page)"],"Agilent E5062A network analyser":["ref-e5062a","catalogue stock photo"],"Thandar TG501 5 MHz function generator":["ref-tg501","radiomuseum.org"],"Bambu Lab X1-Carbon 3D printer":["ref-x1c","bambulab.com"]};
+const REF={"ExtraEye optical inspection system":"ref-extraeye","Agilent E5062A network analyser":"ref-e5062a","Bambu Lab X1-Carbon 3D printer":"ref-x1c"};
 PH["ESD workbenches and assembly stations"]=["p11","p13"];
-const pics=r=>(PH[r.name]||(REF[r.name]?[REF[r.name][0]]:[])).map(p=>"img/"+p+".jpg");
+const pics=r=>(PH[r.name]||(REF[r.name]?[REF[r.name]]:[])).map(p=>"img/"+p+".jpg");
 const isRef=r=>!PH[r.name]&&!!REF[r.name];
 const pic=(r,cls="")=>{const p=pics(r);return p.length?`<img class="ph ${cls}" src="${p[0]}" alt="${esc(r.name)}" loading="lazy">`:icon(r.icon,r.kind==="na")};
 /* generic machine sketches: base, body, light edge, detail */
@@ -323,12 +366,17 @@ function icon(k,na){
 
 /* overview */
 const listed=R.filter(r=>r.kind!=="na"), na=R.filter(r=>r.kind==="na");
-$("kpis").innerHTML=[[2,"SMT lines"],[4,"Placement machines"],[2,"Reflow ovens"],[2,"Inline-ready AOIs"],["800+","Feeders"],[listed.length,"Items mapped"],[na.length,"Stations missing",1]]
- .map(([b,s,m])=>`<div class="kpi${m?" miss":""}"><b>${b}</b><span>${s}</span></div>`).join("");
-$("gaps").innerHTML=na.map(r=>`<li><b>${esc(r.station)}</b> · ${esc(AREAS[r.area])}</li>`).join("");
+$("kpis").innerHTML=[["SMT lines",2],["Placement machines",4],["Reflow ovens",2],["Inline-ready AOIs",2],["Feeders","800+"],["Items mapped",listed.length],["Stations missing",na.length,1]]
+ .map(([s,b,m])=>`<div${m?' class="miss"':""}><dt>${s}</dt><dd>${b}</dd></div>`).join("");
+$("gaps").innerHTML=na.map(r=>`<li><b>${esc(r.station)}</b> · ${esc(r.area==="smt"?r.grp:AREAS[r.area])}</li>`).join("");
+/* photo plate: lead photo plus four, every cell 4:3 so nothing is cropped hard */
+const PLATE=[["p01","Speedprint SP710 AVI screen printer","Speedprint SP710 printer"],["p02","Europlacer iineo placement machine","Europlacer iineo"],["p07","Koh Young Zenith Alpha 3D AOI","Koh Young Zenith Alpha 3D AOI"],["p06","Assembleon Opal-X II placement machine","Assembleon Opal-X II"],["p18","Blundell CMS wave solder machine with fluxer","Blundell CMS wave solder"]];
+$("plate").innerHTML=PLATE.map(([p,n,l],i)=>{const r=R.find(x=>x.name===n);return `<button class="pf" data-r="${r.id}" aria-label="${esc(n)}: open machine sheet"><img src="img/${p}.jpg" alt="${esc(n)}"${i?' loading="lazy"':""}><span class="cap"><b>${esc(l)}</b><span>${esc(r.grp)}</span></span></button>`}).join("");
 const blurbs={smt:"Two complete lines from printer to reflow, each with an AOI from the inspection bay at the end.",insp:"Offline optical inspection and X-ray component counting.",th:"Wave soldering, ultrasonic cleaning, microscopes and BGA rework.",prep:"Paste mixing, reel counting, tape sealing, dry storage and baking.",test:"Network analyser, function generator and bench instruments.",fac:"Forklift, ESD benches, racking, 3D printer and office."};
-$("areas").innerHTML=Object.keys(AREAS).map(a=>{const rs=R.filter(r=>r.area===a),ic=[...new Set(rs.flatMap(r=>pics(r)))].slice(0,3);
- return `<div class="card area"><div class="amos">${ic.map(p=>`<img src="${p}" alt="" loading="lazy">`).join("")}</div><h2 style="font-size:17px">${AREAS[a]}</h2><p>${blurbs[a]}</p><div class="row"><span class="pill ok">${rs.filter(r=>r.kind!=="na").length} items</span>${rs.some(r=>r.kind==="na")?`<span class="pill na">${rs.filter(r=>r.kind==="na").length} missing</span>`:""}</div></div>`}).join("");
+/* hand-picked so each department shows its own machines, not the photos already in the plate */
+const AP={smt:["p05","p03","p04"],insp:["p11","ref-extraeye"],th:["p13","p14","p22"],prep:["p12","p09","p10"],test:["p21","ref-e5062a"],fac:["p17","p16","p24"]};
+$("areas").innerHTML=Object.keys(AREAS).map(a=>{const rs=R.filter(r=>r.area===a),ic=AP[a],n=rs.filter(r=>r.kind!=="na").length,m=rs.length-n;
+ return `<a class="card area" href="#lines" data-area="${a}"><span class="amos n${ic.length}">${ic.map(p=>`<img src="img/${p}.jpg" alt=""${p.startsWith("ref-")?' class="ref"':""} loading="lazy">`).join("")}</span><h3>${AREAS[a]}</h3><p>${blurbs[a]}</p><span class="row"><span class="pill ok">${n} items</span>${m?`<span class="pill na">${m} missing</span>`:""}</span></a>`}).join("");
 
 /* plans */
 const L1=R.filter(r=>r.grp.startsWith("Line 1")),L2=R.filter(r=>r.grp.startsWith("Line 2"));
@@ -356,12 +404,15 @@ $("siteplan").innerHTML=defs("s")+`<rect class="hall" x="12" y="12" width="800" 
 
 /* flows */
 const groups=[...new Set(R.map(r=>r.grp))];let flowArea="smt";
+const ARW=`<span class="arrow" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h9M9 5l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`;
 const fareas=["smt","insp","th","prep","test","fac"];
 $("linechips").innerHTML=fareas.map(a=>`<button class="chip" data-a="${a}" aria-pressed="${a==="smt"}">${AREAS[a]}</button>`).join("");
 function tile(r){return `<button class="tile ${r.kind}" data-r="${r.id}">${pic(r)}<span class="tb"><span class="n">STEP ${r.step}</span><span class="t">${esc(r.station)}</span><span class="m">${esc(r.name||"Not in the sale")}</span><span class="l">${KL[r.kind]}</span></span></button>`}
 function drawFlows(){$("flows").innerHTML=groups.filter(g=>R.find(r=>r.grp===g).area===flowArea).map(g=>{const rs=R.filter(r=>r.grp===g),m=rs.filter(r=>r.kind==="na").length;
- const l3=g.startsWith("Line 1")?"#L1":g.startsWith("Line 2")?"#L2":"";return `<div class="card line"><div class="lhead"><b>${esc(g)}</b><span class="s">${rs.length} stations</span>${m?`<span class="c">${m} not available</span>`:""}${l3?`<a class="btn2" style="margin-left:auto;padding:6px 10px;font-size:12.5px" href="smt3d.html${l3}">Open in 3D →</a>`:""}</div><div class="flow">${rs.map(tile).join('<span class="arrow">→</span>')}</div></div>`}).join("");}
-$("linechips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;flowArea=b.dataset.a;$("linechips").querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c===b));drawFlows();});
+ const l3=g.startsWith("Line 1")?"#L1":g.startsWith("Line 2")?"#L2":"";return `<div class="card line"><div class="lhead"><b>${esc(g)}</b><span class="s">${rs.length} stations</span>${m?`<span class="c">${m} not available</span>`:""}${l3?`<a class="btn2" style="margin-left:auto;padding:6px 10px;font-size:12.5px" href="smt3d.html${l3}">Open in 3D</a>`:""}</div><div class="flow">${rs.map(tile).join(ARW)}</div></div>`}).join("");}
+function setArea(a){flowArea=a;$("linechips").querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.a===a));drawFlows();}
+$("linechips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b)setArea(b.dataset.a);});
+$("areas").addEventListener("click",e=>{const c=e.target.closest("[data-area]");if(c)setArea(c.dataset.area);});
 drawFlows();
 
 /* machines */
@@ -387,7 +438,7 @@ $("copycsv").addEventListener("click",async()=>{const c=v=>`"${String(v??"").rep
 /* dialog */
 const dlg=$("dlg");
 function openSheet(id){const r=R[+id];if(!r)return;
- const ps=pics(r);$("dpic").innerHTML=ps.length?`<img class="big" id="dbig" src="${ps[0]}" alt="${esc(r.name)}">${ps.length>1?`<div class="th">${ps.map((p,i)=>`<button data-p="${p}" aria-label="Photo ${i+1}"><img src="${p}" alt=""></button>`).join("")}</div>`:""}<div class="cap">${isRef(r)?`Reference image of the same model, not the unit for sale. Source: ${esc(REF[r.name][1])}`:"Photo: Maynards Europe auction listing"}</div>`:icon(r.icon,r.kind==="na")+`<div class="cap">No photo of this item in the listing yet</div>`;$("deb").textContent=AREAS[r.area]+" · "+r.grp+" · step "+r.step;
+ const ps=pics(r);$("dpic").innerHTML=ps.length?`<img class="big" id="dbig" src="${ps[0]}" alt="${esc(r.name)}">${ps.length>1?`<div class="th">${ps.map((p,i)=>`<button data-p="${p}" aria-label="Photo ${i+1}"><img src="${p}" alt=""></button>`).join("")}</div>`:""}<div class="cap">${isRef(r)?"Reference image of the same model, not the unit for sale.":"Site photo of the unit for sale."}</div>`:icon(r.icon,r.kind==="na")+`<div class="cap">No photo of this item yet</div>`;$("deb").textContent=AREAS[r.area]+" · "+r.grp+" · step "+r.step;
  $("dt").textContent=r.name||r.station+": not available";
  $("dpills").innerHTML=`<span class="pill ${r.kind}">${KL[r.kind]}</span>${r.year?`<span class="pill">${r.year}</span>`:""}`;
  $("ddl").innerHTML=[["Station",r.station],["Maker",r.maker],["Quantity",r.qty],["Year",r.year||"Not stated"]].filter(x=>x[1]).map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join("");
